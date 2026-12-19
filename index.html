@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>StillValid · Notice desk</title><link rel="stylesheet" href="style.css">
+<header><div><small>STILLVALID / NOTICE DESK</small><h1>What’s still on?</h1>Compare updates on this device.</div><button id="demo">Load sample</button></header>
+<main><form id="notice"><h2>Record a notice</h2>
+<label>Event name · reuse to group notices<input required name="title" list="names" maxlength="90" pattern=".*\S.*"></label><datalist id="names"></datalist>
+<label>Original message<textarea required name="body" rows="3" maxlength="5000"></textarea></label>
+<button type="button" id="suggest" class="secondary">Suggest date and room</button><output id="hint"></output>
+<label>Source<input name="source" required maxlength="90"></label>
+<label><input name="official" type="checkbox"> I verified this source as official</label><br>
+<label>Issued at · local time<input name="issued" type="datetime-local" required></label>
+<label><input name="cancel" type="checkbox"> Event cancelled</label><br>
+<label>Event starts · local time<input name="start" type="datetime-local" required></label>
+<label>Location or link<input name="place" required maxlength="220" pattern=".*\S.*"></label>
+<button>Save reviewed notice</button></form>
+<div><section><label>Tracked events<select id="events"></select></label><div id="result" aria-live="polite"></div>
+<small>Official notices rank first, then newest issue time. Verify each source yourself. Each update replaces the full schedule.</small></section>
+<h2>Evidence</h2><div id="historyList"></div></div></main>
+<script src="rules.js"></script><script src="app.js"></script></html>
