@@ -1,0 +1,14 @@
+body{background:#f6f6f1;padding:3vw;max-width:1240px}
+header{padding:26px 0;margin:0 0 12px;border-color:#bfd3ca}
+header small{letter-spacing:.18em;color:#356759}
+h1{margin:6px 0;font-weight:normal}
+#overview{display:flex;gap:12px;overflow:auto;padding:8px 0 14px}
+#overview button{background:white;color:#164739;text-align:left;min-width:185px;max-width:245px;padding:15px;border:1px solid #dae5dc;overflow-wrap:anywhere}
+#overview button:hover,#overview .chosen{background:#deedbc;border-color:#467f67}
+#overview small{display:block;color:#9b491e;margin-top:6px}
+#overview .ok{color:#226347}
+summary{cursor:pointer;font-weight:600}
+details{padding:12px 0}nav label{flex:1}
+nav input{margin:0}
+section,article,form{box-shadow:0 4px 18px #12382908}
+@media(max-width:750px){main>div{order:-1}main{gap:0}header{padding-top:14px}}

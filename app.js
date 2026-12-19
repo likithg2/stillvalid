@@ -16,11 +16,11 @@ function save(rows, title) {
   }
   try {
     const next=JSON.stringify(rows);
-    data=parseArchive(next);
+    const validated=parseArchive(next);
     localStorage.setItem(key,next);
+    data=validated;
     snapshot=next;
   } catch(error) {
-    data=parseArchive(snapshot);
     alert('Save failed. Check fields or available storage. '+error.message);
     return false;
   }
@@ -34,10 +34,40 @@ function add(parent, tag, text) {
   return item;
 }
 const time = s => s.replace('T',' · ');
+function overview() {
+  const query=el('find').value.toLowerCase().trim();
+  const panel=el('overview');
+  panel.replaceChildren();
+  const groups=new Map();
+  for(const row of data) {
+    if(!groups.has(row.title)) groups.set(row.title,[]);
+    groups.get(row.title).push(row);
+  }
+  for(const [name,rows] of groups) {
+    if(!rows.some(r=>[r.title,r.source,r.body,r.place,r.start].join(' ').toLowerCase().includes(query))) continue;
+    const {first,state,warning}=resolveNotices(rows);
+    const card=add(panel,'button',name);
+    const badge=add(card,'small',warning?'Needs review':state);
+    if(state==='Confirmed'&&!warning) {
+      badge.className='ok';
+      badge.textContent+=' · '+first.start.slice(0,10);
+    }
+    if(name===el('events').value) card.className='chosen';
+    card.onclick=()=>render(name);
+  }
+  if(!panel.childElementCount && query) add(panel,'p','No matches. Clear the search to see all events.');
+}
+el('find').oninput=overview;
+el('new').onclick=()=>{
+  form.reset();
+  setCancel();
+  f.title.focus();
+};
 function render(title) {
   const names = [...new Set(data.map(n => n.title))];
   for (const id of ['events','names']) el(id).replaceChildren(...names.map(s=>new Option(s,s)));
   if (names.includes(title)) el('events').value = title;
+  overview();
   const chosen = el('events').value;
   const list = data.filter(n=>n.title===chosen);
   const {first,history,state,warning} = resolveNotices(list);

@@ -2,8 +2,8 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>StillValid · Notice desk</title><link rel="stylesheet" href="style.css">
-<header><div><small>STILLVALID / NOTICE DESK</small><h1>What’s still on?</h1>Compare updates on this device.</div><button id="demo">Load sample</button></header>
-<details><summary>Backup and restore</summary><p>Saved only in this browser. Backups include your original messages. Keep them private.</p><button id="backup">Download backup</button><label>Restore trusted JSON backup<input id="restore" type="file" accept=".json"></label></details>
+<link rel="stylesheet" href="desk.css"><header><div><small>STILLVALID / NOTICE DESK</small><h1>What’s still on?</h1>Compare updates on this device.</div><button id="demo">Load sample</button></header>
+<nav><label><input type="search" id="find" placeholder="Search notices, rooms and sources" aria-label="Search notices"></label><button id="new">+ New notice</button><details><summary>Backup and restore</summary><p>Saved only in this browser. Backups include your original messages. Keep them private.</p><button id="backup">Download backup</button><label>Restore trusted JSON backup<input id="restore" type="file" accept=".json"></label></details></nav><div id="overview" aria-label="Event summary"></div>
 <output id="sync" role="status"></output><main><form id="notice"><h2>Record a notice</h2>
 <label>Event name · reuse to group notices<input required name="title" list="names" maxlength="90" pattern=".*\S.*"></label><datalist id="names"></datalist>
 <label>Original message<textarea required name="body" rows="3" maxlength="5000"></textarea></label>

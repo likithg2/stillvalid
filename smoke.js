@@ -1,5 +1,7 @@
 el('demo').click();
-if (el('result').textContent.includes('Hall B')) {
+el('find').value='Hall B';
+overview();
+if (el('overview').childElementCount===1 && el('result').textContent.includes('Hall B')) {
   f.title.value = el('events').value;
   f.body.value = 'Cancelled';
   f.source.value = 'Office';
