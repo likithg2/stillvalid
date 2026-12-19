@@ -3,7 +3,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>StillValid · Notice desk</title><link rel="stylesheet" href="style.css">
 <header><div><small>STILLVALID / NOTICE DESK</small><h1>What’s still on?</h1>Compare updates on this device.</div><button id="demo">Load sample</button></header>
-<main><form id="notice"><h2>Record a notice</h2>
+<details><summary>Backup and restore</summary><p>Saved only in this browser. Backups include your original messages. Keep them private.</p><button id="backup">Download backup</button><label>Restore trusted JSON backup<input id="restore" type="file" accept=".json"></label></details>
+<output id="sync" role="status"></output><main><form id="notice"><h2>Record a notice</h2>
 <label>Event name · reuse to group notices<input required name="title" list="names" maxlength="90" pattern=".*\S.*"></label><datalist id="names"></datalist>
 <label>Original message<textarea required name="body" rows="3" maxlength="5000"></textarea></label>
 <button type="button" id="suggest" class="secondary">Suggest date and room</button><output id="hint"></output>
@@ -17,4 +18,4 @@
 <div><section><label>Tracked events<select id="events"></select></label><div id="result" aria-live="polite"></div>
 <small>Official notices rank first, then newest issue time. Verify each source yourself. Each update replaces the full schedule.</small></section>
 <h2>Evidence</h2><div id="historyList"></div></div></main>
-<script src="rules.js"></script><script src="app.js"></script></html>
+<script src="backup.js"></script><script src="rules.js"></script><script src="app.js"></script></html>

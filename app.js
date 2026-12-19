@@ -2,11 +2,30 @@
 const el = id => document.getElementById(id);
 const form = el('notice'), f = form.elements;
 const key = 'stillvalid.1';
-let data = JSON.parse(localStorage.getItem(key) || '[]');
+let snapshot=localStorage.getItem(key) || '[]';
+let data=[];
+try { data=parseArchive(snapshot); }
+catch { alert('Cannot read the saved archive. Download a backup before restoring.'); }
+window.addEventListener('storage', e=>{
+  if(e.key===key) el('sync').textContent='Updated in another tab. Reload before changing or exporting.';
+});
 function save(rows, title) {
-  localStorage.setItem(key,JSON.stringify(rows));
-  data = rows;
+  if ((localStorage.getItem(key)||'[]')!==snapshot) {
+    alert('The archive changed in another tab. Reload to avoid overwriting changes.');
+    return false;
+  }
+  try {
+    const next=JSON.stringify(rows);
+    data=parseArchive(next);
+    localStorage.setItem(key,next);
+    snapshot=next;
+  } catch(error) {
+    data=parseArchive(snapshot);
+    alert('Save failed. Check fields or available storage. '+error.message);
+    return false;
+  }
   render(title);
+  return true;
 }
 function add(parent, tag, text) {
   const item = document.createElement(tag);
@@ -34,6 +53,7 @@ function render(title) {
   }
   if (state==='Confirmed' && !warning) {
     add(panel,'button','Export calendar').onclick = () => {
+      if(localStorage.getItem(key)!==snapshot) return alert('Reload before exporting.');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([calendar(list,list[0].id)],{type:'text/calendar'}));
       a.download = 'event.ics';
@@ -79,7 +99,7 @@ form.onsubmit = e => {
   item.title = item.title.trim();
   item.official = f.official.checked;
   item.cancel = f.cancel.checked;
-  save([...data,item],item.title);
+  if (!save([...data,item],item.title)) return;
   form.reset();
   setCancel();
   el('hint').textContent = '';
@@ -92,5 +112,22 @@ el('demo').onclick = () => {
     official:true, cancel:false, start:'2027-01-02T14:00', place, body:'Design lab at 2pm in '+place
   }));
   save([...data,...sample],title);
+};
+el('backup').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([snapshot],{type:'application/json'}));
+  a.download='stillvalid-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+el('restore').onchange=async e=>{
+  try {
+    const file=e.target.files[0];
+    if(!file) return;
+    if(file.size>3000000) throw new Error('File exceeds 3 MB');
+    const rows=parseArchive(await file.text());
+    if(confirm('Replace all saved notices with '+rows.length+' notices? Only restore your own trusted backups.')) save(rows);
+  } catch(error) { alert('Archive rejected. '+error.message); }
+  finally { e.target.value=''; }
 };
 render();
