@@ -9,3 +9,7 @@ Use one exact title per event. Review every date and room before saving. Suggest
 Data lives in this browser profile and may disappear if you move the file or clear storage. Avoid sensitive information on shared computers.
 
 Run node --test on Node 24. See EVIDENCE.md for the release record.
+
+## Live deployment
+
+[Open stillvalid](https://likithg2.github.io/stillvalid/) · Use the search bar to find notices. Download a backup before changing browsers. The live app and file copy have separate storage. After first load the app shell is cached. Close existing tabs and reopen online for updates. Use node publish.mjs to generate site/.
