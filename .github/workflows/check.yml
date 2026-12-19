@@ -1,0 +1,20 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node --test
+      - run: node --check app.js
+      - run: |
+          sed -i 's|</html>|<script src="smoke.js"></script></html>|' index.html
+          google-chrome --headless --disable-gpu --dump-dom "file://$PWD/index.html" > "$RUNNER_TEMP/page"
+          grep SMOKE_OK "$RUNNER_TEMP/page"
